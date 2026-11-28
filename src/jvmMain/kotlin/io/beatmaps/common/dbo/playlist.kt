@@ -1,6 +1,7 @@
 package io.beatmaps.common.dbo
 
 import io.beatmaps.common.IPlaylistConfig
+import io.beatmaps.common.PlaylistDifficulty
 import io.beatmaps.common.api.EPlaylistType
 import io.beatmaps.common.db.json
 import io.beatmaps.common.db.postgresEnumeration
@@ -105,6 +106,8 @@ object PlaylistMap : IntIdTable("playlist_map", "id") {
     val mapId = reference("mapId", Beatmap)
 
     val order = float("order")
+    val difficulties =
+        json<List<PlaylistDifficulty>>("difficulties", json = json).nullable()
 
     val link = Index(listOf(playlistId, mapId), true, "link")
 }
