@@ -1,5 +1,7 @@
 package io.beatmaps.common
 
+import io.beatmaps.common.api.ECharacteristic
+import io.beatmaps.common.api.EDifficulty
 import io.beatmaps.common.api.RankedFilter
 import kotlinx.datetime.Instant
 import kotlinx.serialization.SerialName
@@ -39,4 +41,10 @@ data class SearchParamsPlaylist(
     val mappers: List<Int> = listOf(),
     val environments: EnvironmentSet = emptySet(),
     val characteristics: CharacteristicSet = emptySet()
+)
+
+@Serializable
+data class PlaylistDifficulty(
+    val characteristic: ECharacteristic,
+    val name: EDifficulty
 )

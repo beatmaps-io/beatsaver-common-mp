@@ -12,6 +12,7 @@ import org.jetbrains.exposed.dao.id.IntIdTable
 import org.jetbrains.exposed.sql.ColumnSet
 import org.jetbrains.exposed.sql.Expression
 import org.jetbrains.exposed.sql.Index
+import org.jetbrains.exposed.sql.IntegerColumnType
 import org.jetbrains.exposed.sql.JoinType
 import org.jetbrains.exposed.sql.Op
 import org.jetbrains.exposed.sql.ResultRow
@@ -105,6 +106,8 @@ object PlaylistMap : IntIdTable("playlist_map", "id") {
     val mapId = reference("mapId", Beatmap)
 
     val order = float("order")
+    val difficultyIds =
+        array("difficulties", IntegerColumnType()).nullable()
 
     val link = Index(listOf(playlistId, mapId), true, "link")
 }
