@@ -1,7 +1,6 @@
 package io.beatmaps.common.dbo
 
 import io.beatmaps.common.IPlaylistConfig
-import io.beatmaps.common.PlaylistDifficulty
 import io.beatmaps.common.api.EPlaylistType
 import io.beatmaps.common.db.json
 import io.beatmaps.common.db.postgresEnumeration
@@ -13,6 +12,7 @@ import org.jetbrains.exposed.dao.id.IntIdTable
 import org.jetbrains.exposed.sql.ColumnSet
 import org.jetbrains.exposed.sql.Expression
 import org.jetbrains.exposed.sql.Index
+import org.jetbrains.exposed.sql.IntegerColumnType
 import org.jetbrains.exposed.sql.JoinType
 import org.jetbrains.exposed.sql.Op
 import org.jetbrains.exposed.sql.ResultRow
@@ -106,8 +106,8 @@ object PlaylistMap : IntIdTable("playlist_map", "id") {
     val mapId = reference("mapId", Beatmap)
 
     val order = float("order")
-    val difficulties =
-        json<List<PlaylistDifficulty>>("difficulties", json = json).nullable()
+    val difficultyIds =
+        array("difficulties", IntegerColumnType()).nullable()
 
     val link = Index(listOf(playlistId, mapId), true, "link")
 }
