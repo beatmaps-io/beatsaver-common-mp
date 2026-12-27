@@ -178,7 +178,6 @@ enum class EBeatsaberEnvironment(private val short: String, val rotation: Boolea
     ProdigyEnvironment("Prodigy", false, true),
     HipHopMixtape2Environment("HipHop 2", false, true),
     Halloween2026Environment("Ghastly", false, true),
-
     PrismEnvironment("Prism", false, true),
     RockMixtape2Environment("Rock Mixtape 2", false, true);
 
